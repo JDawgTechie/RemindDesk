@@ -1,0 +1,116 @@
+<Window x:Class="RemindDesk.CalendarPickerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        Title="" Style="{StaticResource AppWindowStyle}"
+        Width="440" Height="664" MinWidth="440" MinHeight="664"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize" ShowInTaskbar="False"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent">
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="38" ResizeBorderThickness="0"
+                            CornerRadius="0" GlassFrameThickness="0"
+                            UseAeroCaptionButtons="False"/>
+    </shell:WindowChrome.WindowChrome>
+
+    <Border x:Name="WindowFrame"
+            Background="{DynamicResource SurfaceBrush}"
+            BorderBrush="{DynamicResource LineBrush}"
+            BorderThickness="1"
+            CornerRadius="18"
+            ClipToBounds="True"
+            SizeChanged="WindowFrameSizeChanged">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="64"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Grid Height="64" VerticalAlignment="Top">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="44"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Pick Date/Time" Margin="24,0,0,0"
+                           FontSize="24" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                <Button Grid.Column="1" Style="{StaticResource CloseTitleBarButton}" Click="CloseWindowClicked">
+                    <TextBlock FontFamily="Segoe MDL2 Assets" FontSize="10" Text="&#xE8BB;"
+                               Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}"/>
+                </Button>
+            </Grid>
+
+            <Grid Grid.Row="1" Margin="20,0,20,20">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="16"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="8"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="16"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="16"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="52"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="52"/>
+                    </Grid.ColumnDefinitions>
+                    <Button Content="&lt;" Style="{StaticResource QuietButton}" Padding="8" Click="PreviousYear_Click" ToolTip="Previous year"/>
+                    <TextBlock x:Name="lblYear" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20" FontWeight="SemiBold"/>
+                    <Button Grid.Column="2" Content="&gt;" Style="{StaticResource QuietButton}" Padding="8" Click="NextYear_Click" ToolTip="Next year"/>
+                </Grid>
+                <Grid Grid.Row="2">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="52"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="52"/>
+                    </Grid.ColumnDefinitions>
+                    <Button Content="&lt;" Style="{StaticResource QuietButton}" Padding="8" Click="PreviousMonth_Click" ToolTip="Previous month"/>
+                    <TextBlock x:Name="lblMonth" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="18" FontWeight="SemiBold"/>
+                    <Button Grid.Column="2" Content="&gt;" Style="{StaticResource QuietButton}" Padding="8" Click="NextMonth_Click" ToolTip="Next month"/>
+                </Grid>
+                <UniformGrid Grid.Row="4" Columns="7">
+                    <TextBlock Text="Sun" HorizontalAlignment="Center" Foreground="{DynamicResource MutedBrush}"/>
+                    <TextBlock Text="Mon" HorizontalAlignment="Center" Foreground="{DynamicResource MutedBrush}"/>
+                    <TextBlock Text="Tue" HorizontalAlignment="Center" Foreground="{DynamicResource MutedBrush}"/>
+                    <TextBlock Text="Wed" HorizontalAlignment="Center" Foreground="{DynamicResource MutedBrush}"/>
+                    <TextBlock Text="Thu" HorizontalAlignment="Center" Foreground="{DynamicResource MutedBrush}"/>
+                    <TextBlock Text="Fri" HorizontalAlignment="Center" Foreground="{DynamicResource MutedBrush}"/>
+                    <TextBlock Text="Sat" HorizontalAlignment="Center" Foreground="{DynamicResource MutedBrush}"/>
+                </UniformGrid>
+                <UniformGrid x:Name="dayGrid" Grid.Row="6" Rows="6" Columns="7"/>
+                <StackPanel Grid.Row="8" HorizontalAlignment="Left" Margin="2,0,0,0">
+                    <TextBlock Text="Time" Margin="2,0,0,6" FontSize="13" Foreground="{DynamicResource MutedBrush}"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="72"/>
+                            <ColumnDefinition Width="18"/>
+                            <ColumnDefinition Width="72"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="76"/>
+                        </Grid.ColumnDefinitions>
+                        <ComboBox x:Name="cboHour" Style="{StaticResource ModernComboBox}"/>
+                        <TextBlock Grid.Column="1" Text=":" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="18"/>
+                        <ComboBox x:Name="cboMinute" Grid.Column="2" Style="{StaticResource ModernComboBox}"/>
+                        <ComboBox x:Name="cboPeriod" Grid.Column="4" Style="{StaticResource ModernComboBox}">
+                            <ComboBoxItem Content="AM"/>
+                            <ComboBoxItem Content="PM"/>
+                        </ComboBox>
+                    </Grid>
+                </StackPanel>
+                <Grid Grid.Row="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Button Content="Today" Style="{StaticResource QuietButton}" MinWidth="88" Click="Today_Click"/>
+                    <Button Grid.Column="2" Content="Done" Style="{StaticResource ModernButton}" MinWidth="96" IsDefault="True" Click="PickDateTime_Click"/>
+                </Grid>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

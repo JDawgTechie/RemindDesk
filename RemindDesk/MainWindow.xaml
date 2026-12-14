@@ -1,0 +1,310 @@
+<Window x:Class="RemindDesk.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:fade="clr-namespace:AppPresentation"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        Title=""
+        Style="{StaticResource AppWindowStyle}"
+        Width="1180" Height="740" MinWidth="920" MinHeight="620"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        Loaded="Window_Loaded" Closing="Window_Closing" StateChanged="Window_StateChanged">
+    <shell:WindowChrome.WindowChrome><shell:WindowChrome CaptionHeight="38" ResizeBorderThickness="6" CornerRadius="0" GlassFrameThickness="0" UseAeroCaptionButtons="False"/></shell:WindowChrome.WindowChrome>
+    <Border x:Name="WindowFrame" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" CornerRadius="18" ClipToBounds="True" SizeChanged="WindowFrameSizeChanged">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="64"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid Height="64" VerticalAlignment="Top">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="44"/>
+                <ColumnDefinition Width="44"/>
+                <ColumnDefinition Width="44"/>
+                <ColumnDefinition Width="44"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="RemindDesk" Margin="24,0,0,0" FontSize="24" FontWeight="SemiBold" VerticalAlignment="Center"/>
+            <Button x:Name="btnNewReminder" Grid.Column="2" Content="New Reminder" Style="{StaticResource ModernButton}" MinWidth="132" VerticalAlignment="Center" Margin="0,0,12,0" Click="NewReminder_Click" shell:WindowChrome.IsHitTestVisibleInChrome="True"/>
+            <Button x:Name="SettingsButton" Grid.Column="3" Style="{StaticResource TitleBarButton}" Cursor="Hand" ToolTip="Settings" Click="Settings_Click"><TextBlock x:Name="SettingsGlyph" FontFamily="Segoe MDL2 Assets" FontSize="15" Text="&#xE713;" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}"/></Button>
+            <Button Grid.Column="4" Style="{StaticResource TitleBarButton}" Click="MinimizeWindowClicked"><TextBlock FontFamily="Segoe MDL2 Assets" FontSize="10" Text="&#xE921;" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}"/></Button>
+            <Button Grid.Column="5" Style="{StaticResource TitleBarButton}" Click="MaximizeWindowClicked"><TextBlock FontFamily="Segoe MDL2 Assets" FontSize="10" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}"><TextBlock.Style><Style TargetType="{x:Type TextBlock}"><Setter Property="Text" Value="&#xE922;"/><Style.Triggers><DataTrigger Binding="{Binding WindowState, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" Value="Maximized"><Setter Property="Text" Value="&#xE923;"/></DataTrigger></Style.Triggers></Style></TextBlock.Style></TextBlock></Button>
+            <Button Grid.Column="6" Style="{StaticResource CloseTitleBarButton}" Click="CloseWindowClicked"><TextBlock FontFamily="Segoe MDL2 Assets" FontSize="10" Text="&#xE8BB;" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}"/></Button>
+        </Grid>
+
+        <Grid x:Name="pnlMain" Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition x:Name="reminderPaneColumn" Width="360*" MinWidth="280"/>
+                <ColumnDefinition Width="5"/>
+                <ColumnDefinition x:Name="detailsPaneColumn" Width="815*" MinWidth="300"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Background="{DynamicResource PanelBrush}" Padding="20">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="14"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Reminders" Style="{StaticResource SectionHeadingText}"/>
+                            <TextBlock x:Name="lblReminderCount" Margin="0,3,0,0" FontSize="12" Foreground="{DynamicResource MutedBrush}"/>
+                        </StackPanel>
+                    </Grid>
+                    <Grid Grid.Row="2">
+                        <ListBox x:Name="lstReminders" Style="{StaticResource FlatListBox}" ItemContainerStyle="{StaticResource ReminderListItem}" SelectionChanged="Reminder_SelectionChanged" MouseDoubleClick="Reminder_MouseDoubleClick" PreviewMouseWheel="ReminderList_PreviewMouseWheel">
+                            <ListBox.Resources>
+                                <Style TargetType="ScrollBar" BasedOn="{StaticResource FloatingScrollBar}"/>
+                            </ListBox.Resources>
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+                                        <fade:FadingTextClip MaxHeight="42" PreserveWrapping="True"><TextBlock Text="{Binding Title}" FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap" LineHeight="20">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Foreground" Value="{DynamicResource InkBrush}"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsActive}" Value="True">
+                                                            <Setter Property="Foreground" Value="{DynamicResource DangerTextBrush}"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock></fade:FadingTextClip>
+                                        <Grid Grid.Row="1" Margin="0,8,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <fade:FadingTextClip VerticalAlignment="Center"><TextBlock Text="{Binding ListDateDisplay}" FontSize="13" Foreground="{DynamicResource MutedBrush}"/></fade:FadingTextClip>
+                                            <Border Grid.Column="1" Margin="10,0,0,0" Padding="8,3" Background="{DynamicResource RowSelectedBrush}" CornerRadius="8">
+                                                <TextBlock Text="{Binding StateDisplay}" FontSize="11" Foreground="{DynamicResource AccentBrush}"/>
+                                            </Border>
+                                        </Grid>
+                                        <TextBlock Grid.Row="2" Text="{Binding RepeatDisplay}" Margin="0,3,0,0" FontSize="12" Foreground="{DynamicResource MutedBrush}"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                        <StackPanel x:Name="pnlEmptyList" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="300">
+                            <TextBlock Text="No reminders yet" Style="{StaticResource SectionHeadingText}" HorizontalAlignment="Center"/>
+                            <TextBlock Text="Create one to keep an important date from slipping by." Margin="0,8,0,0" TextAlignment="Center" TextWrapping="Wrap" FontSize="13" Foreground="{DynamicResource MutedBrush}"/>
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <Thumb x:Name="mainSplitter"
+                   Grid.Column="1"
+                   HorizontalAlignment="Stretch"
+                   VerticalAlignment="Stretch"
+                   Background="{DynamicResource LineBrush}"
+                   Cursor="SizeWE"
+                   DragDelta="MainSplitter_DragDelta"
+                   DragCompleted="MainSplitter_DragCompleted">
+                <Thumb.Template>
+                    <ControlTemplate TargetType="Thumb">
+                        <Border Background="{TemplateBinding Background}"/>
+                    </ControlTemplate>
+                </Thumb.Template>
+            </Thumb>
+
+            <Grid Grid.Column="2" Margin="30,24,30,26">
+                <Grid>
+                    <StackPanel x:Name="pnlEmptyDetails" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="440">
+                        <TextBlock Text="Nothing selected" Style="{StaticResource SectionHeadingText}" HorizontalAlignment="Center"/>
+                        <TextBlock Text="Choose a reminder from the list or create a new one." Margin="0,8,0,0" TextAlignment="Center" TextWrapping="Wrap" FontSize="13" Foreground="{DynamicResource MutedBrush}"/>
+                    </StackPanel>
+                    <Grid x:Name="pnlDetails" Visibility="Collapsed">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="20"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="16"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="16"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBox x:Name="lblDetailTitle" Padding="0" Background="Transparent" BorderThickness="0"
+                                         Foreground="{DynamicResource InkBrush}" IsReadOnly="True"
+                                         FontSize="26" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                <TextBox x:Name="lblDetailState" Margin="0,6,0,0" Padding="0" Background="Transparent" BorderThickness="0"
+                                         Foreground="{DynamicResource AccentBrush}" IsReadOnly="True" FontSize="14"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
+                                <Button Content="Edit" Style="{StaticResource QuietButton}" MinWidth="88" Click="EditReminder_Click"/>
+                                <Button Content="Delete" Style="{StaticResource DangerButton}" MinWidth="88" Margin="10,0,0,0" Click="DeleteReminder_Click"/>
+                            </StackPanel>
+                        </Grid>
+                        <Border Grid.Row="2" Padding="16,14" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" CornerRadius="8">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="1"/>
+                                    <ColumnDefinition Width="150"/>
+                                    <ColumnDefinition Width="1"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="When" FontSize="12" Foreground="{DynamicResource MutedBrush}"/>
+                                    <TextBox x:Name="lblDetailWhen" Margin="0,5,10,0" Padding="0" Background="Transparent" BorderThickness="0"
+                                             Foreground="{DynamicResource InkBrush}" IsReadOnly="True"
+                                             FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                </StackPanel>
+                                <Border Grid.Column="1" Background="{DynamicResource LineBrush}"/>
+                                <StackPanel Grid.Column="2" Margin="16,0">
+                                    <TextBlock Text="Repeat" FontSize="12" Foreground="{DynamicResource MutedBrush}"/>
+                                    <TextBox x:Name="lblDetailRepeat" Margin="0,5,0,0" Padding="0" Background="Transparent" BorderThickness="0"
+                                             Foreground="{DynamicResource InkBrush}" IsReadOnly="True" FontSize="15" FontWeight="SemiBold"/>
+                                </StackPanel>
+                                <Border Grid.Column="3" Background="{DynamicResource LineBrush}"/>
+                                <StackPanel Grid.Column="4" Margin="16,0,0,0">
+                                    <TextBlock Text="Notifications" FontSize="12" Foreground="{DynamicResource MutedBrush}"/>
+                                    <TextBox x:Name="lblDetailPlan" Margin="0,5,0,0" Padding="0" Background="Transparent" BorderThickness="0"
+                                             Foreground="{DynamicResource InkBrush}" IsReadOnly="True"
+                                             FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                        <TextBlock Grid.Row="4" Text="Additional information" Style="{StaticResource SectionHeadingText}"/>
+                        <Border Grid.Row="6" Padding="16" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" CornerRadius="8">
+                            <TextBox x:Name="lblDetailBody" Padding="0" Background="Transparent" BorderThickness="0" IsReadOnly="True"
+                                     AcceptsReturn="True" TextWrapping="Wrap" FontSize="14"
+                                     VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"/>
+                        </Border>
+                    </Grid>
+                </Grid>
+            </Grid>
+        </Grid>
+
+        <ScrollViewer x:Name="pnlSettings" Grid.Row="1" Margin="24,0,24,24" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <Border Style="{StaticResource PanelBorder}" Padding="18">
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                        <TextBlock Text="Appearance" Style="{StaticResource SectionHeadingText}" VerticalAlignment="Center"/>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                            <TextBlock x:Name="lblThemeState" Margin="0,0,14,0" VerticalAlignment="Center" FontSize="14" FontWeight="SemiBold"/>
+                            <ToggleButton x:Name="tglTheme" Style="{StaticResource BinarySwitch}" Checked="Theme_Changed" Unchecked="Theme_Changed"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Border Style="{StaticResource PanelBorder}" Padding="18" Margin="0,14,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="220"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="Background behavior" Style="{StaticResource SectionHeadingText}"/>
+                            <TextBlock Text="Control when RemindDesk starts and how alerts appear." Margin="0,5,24,0" FontSize="12" Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1">
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="Start with Windows" FontSize="15" FontWeight="SemiBold"/>
+                                    <TextBlock Text="Run quietly in the notification area after you sign in." Margin="0,3,16,0" FontSize="12" Foreground="{DynamicResource MutedBrush}"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock x:Name="lblStartWithWindowsState" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                                    <ToggleButton x:Name="tglStartWithWindows" Margin="12,0,0,0" Style="{StaticResource BinarySwitch}" Checked="StartWithWindows_Changed" Unchecked="StartWithWindows_Changed"/>
+                                </StackPanel>
+                            </Grid>
+                            <Border Height="1" Background="{DynamicResource LineBrush}" Margin="0,16"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="Show reminder window automatically" FontSize="15" FontWeight="SemiBold"/>
+                                    <TextBlock Text="When off, active reminders appear only through the tray icon." Margin="0,3,16,0" FontSize="12" Foreground="{DynamicResource MutedBrush}"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock x:Name="lblAutomaticPopupState" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                                    <ToggleButton x:Name="tglAutomaticPopup" Margin="12,0,0,0" Style="{StaticResource BinarySwitch}" Checked="AutomaticPopup_Changed" Unchecked="AutomaticPopup_Changed"/>
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Border Style="{StaticResource PanelBorder}" Padding="18" Margin="0,14,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="220"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="Reminder defaults" Style="{StaticResource SectionHeadingText}"/>
+                            <TextBlock Text="Used when a new reminder does not specify something else." Margin="0,5,24,0" FontSize="12" Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="Default reminder time" FontSize="12" Foreground="{DynamicResource MutedBrush}"/>
+                            <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                                <ComboBox x:Name="cboDefaultHour" Width="72" Style="{StaticResource ModernComboBox}" SelectionChanged="Defaults_Changed"/>
+                                <TextBlock Text=":" Margin="8,0" VerticalAlignment="Center" FontSize="18"/>
+                                <ComboBox x:Name="cboDefaultMinute" Width="72" Style="{StaticResource ModernComboBox}" SelectionChanged="Defaults_Changed"/>
+                                <ComboBox x:Name="cboDefaultAmPm" Width="80" Margin="10,0,0,0" Style="{StaticResource ModernComboBox}" SelectionChanged="Defaults_Changed"/>
+                            </StackPanel>
+                            <TextBlock Text="Default snooze" Margin="0,16,0,0" FontSize="12" Foreground="{DynamicResource MutedBrush}"/>
+                            <ComboBox x:Name="cboDefaultSnooze" Width="180" Margin="0,6,0,0" HorizontalAlignment="Left" Style="{StaticResource ModernComboBox}" SelectionChanged="Defaults_Changed">
+                                <ComboBoxItem Content="15 minutes" Tag="15"/>
+                                <ComboBoxItem Content="30 minutes" Tag="30"/>
+                                <ComboBoxItem Content="1 hour" Tag="60"/>
+                                <ComboBoxItem Content="4 hours" Tag="240"/>
+                                <ComboBoxItem Content="Tomorrow" Tag="1440"/>
+                            </ComboBox>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Border Style="{StaticResource PanelBorder}" Padding="18" Margin="0,14,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="220"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="Reminder data" Style="{StaticResource SectionHeadingText}"/>
+                            <TextBlock Text="Move reminders between computers without carrying application settings with them." Margin="0,5,24,0" FontSize="12" Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal">
+                            <Button Content="Import Reminders" Style="{StaticResource QuietButton}" MinWidth="148" Click="Import_Click"/>
+                            <Button Content="Export Reminders" Style="{StaticResource ModernButton}" MinWidth="148" Margin="10,0,0,0" Click="Export_Click"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+                <TextBlock x:Name="lblSettingsStatus" Margin="4,12,0,0" MinHeight="18" FontSize="12" Foreground="{DynamicResource MutedBrush}"/>
+            </StackPanel>
+        </ScrollViewer>
+        <Grid Height="24" VerticalAlignment="Top" Panel.ZIndex="20">
+            <Grid.Style>
+                <Style TargetType="Grid">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding WindowState, RelativeSource={RelativeSource AncestorType=Window}}" Value="Maximized">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Grid.Style>
+            <Path Width="24" Height="24" HorizontalAlignment="Left" Stretch="None"
+                  Data="M 0,0 H 24 V 14 H 14 V 24 H 0 Z" Fill="Transparent"
+                  Cursor="SizeNWSE" shell:WindowChrome.ResizeGripDirection="TopLeft"/>
+            <Path Width="24" Height="24" HorizontalAlignment="Right" Stretch="None"
+                  Data="M 0,0 H 24 V 24 H 10 V 14 H 0 Z" Fill="Transparent"
+                  Cursor="SizeNESW" shell:WindowChrome.ResizeGripDirection="TopRight"/>
+        </Grid>
+        <Rectangle Grid.RowSpan="2" Width="24" Height="24" HorizontalAlignment="Left" VerticalAlignment="Bottom" Fill="Transparent" Cursor="SizeNESW" Panel.ZIndex="20" shell:WindowChrome.ResizeGripDirection="BottomLeft"/>
+        <Rectangle Grid.RowSpan="2" Width="24" Height="24" HorizontalAlignment="Right" VerticalAlignment="Bottom" Fill="Transparent" Cursor="SizeNWSE" Panel.ZIndex="20" shell:WindowChrome.ResizeGripDirection="BottomRight"/>
+    </Grid>
+    </Border>
+</Window>

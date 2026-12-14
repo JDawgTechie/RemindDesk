@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{E6759EC4-61E1-4C6B-A22A-67D750184741}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>RemindDesk</RootNamespace>
+    <AssemblyName>RemindDesk</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\RemindDesk.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>none</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Xml" />
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+    <Page Include="MainWindow.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="ReminderEditorWindow.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="CalendarPickerWindow.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="NotificationWindow.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="ConfirmationWindow.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="FadingTextClip.cs"/>
+    <Compile Include="Services\WindowChromeService.cs" />
+    <Compile Include="App.xaml.cs"><DependentUpon>App.xaml</DependentUpon></Compile>
+    <Compile Include="MainWindow.xaml.cs"><DependentUpon>MainWindow.xaml</DependentUpon></Compile>
+    <Compile Include="ReminderEditorWindow.xaml.cs"><DependentUpon>ReminderEditorWindow.xaml</DependentUpon></Compile>
+    <Compile Include="CalendarPickerWindow.xaml.cs"><DependentUpon>CalendarPickerWindow.xaml</DependentUpon></Compile>
+    <Compile Include="NotificationWindow.xaml.cs"><DependentUpon>NotificationWindow.xaml</DependentUpon></Compile>
+    <Compile Include="ConfirmationWindow.xaml.cs"><DependentUpon>ConfirmationWindow.xaml</DependentUpon></Compile>
+    <Compile Include="Models\AppSettings.cs" />
+    <Compile Include="Models\Reminder.cs" />
+    <Compile Include="Models\ReminderCollection.cs" />
+    <Compile Include="Services\AppDataPaths.cs" />
+    <Compile Include="Services\DesktopAvailabilityService.cs" />
+    <Compile Include="Services\NaturalDateParser.cs" />
+    <Compile Include="Services\ReminderEngine.cs" />
+    <Compile Include="Services\ReminderStore.cs" />
+    <Compile Include="Services\SettingsService.cs" />
+    <Compile Include="Services\SmoothScrollService.cs" />
+    <Compile Include="Services\StartupService.cs" />
+    <Compile Include="Services\ThemeService.cs" />
+    <Compile Include="Services\TrayIconService.cs" />
+    <Compile Include="Services\WindowPlacementService.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.manifest" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
