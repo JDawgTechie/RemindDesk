@@ -19,7 +19,11 @@ Download the Windows ZIP from the [latest release](https://github.com/JDawgTechi
 3. Choose whether the reminder repeats and when you want to be notified. Click **Save**.
 4. When a reminder appears, choose **Snooze** to be reminded later or **Dismiss** to clear the current alert. Select a reminder in the main window to edit or delete it.
 
-**Dictate a reminder time:** Click **When**, press **Windows+H** to start [Windows voice typing](https://support.microsoft.com/en-us/accessibility/windows/use-voice-typing-to-talk-instead-of-type-on-your-pc), and say the day and time. Review the interpreted date before saving.
+**Dictate a reminder time**
+
+Click **When** and say the day and time in your own words. You can include how often it repeats by saying something like “tomorrow at three thirty PM, repeat weekly” or “June fifteenth at nine AM, repeat annually.” Check the date, time, and repeat setting before saving.
+
+For speech-to-text, I highly recommend [Handy](https://github.com/cjpais/Handy). You can also press **Windows + H** to start [Windows voice typing](https://support.microsoft.com/en-us/accessibility/windows/use-voice-typing-to-talk-instead-of-type-on-your-pc).
 
 RemindDesk stays in the Windows notification area when you close its window. Open it again from the tray icon. You can change whether it starts with Windows in **Settings**.
 
