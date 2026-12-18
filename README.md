@@ -27,6 +27,18 @@ For speech-to-text, I highly recommend [Handy](https://github.com/cjpais/Handy).
 
 RemindDesk stays in the Windows notification area when you close its window. Open it again from the tray icon. You can change whether it starts with Windows in **Settings**.
 
+## Requirements
+
+### Requirements to run the application
+
+- Windows 10 or Windows 11.
+- [.NET Framework 4.8](https://dotnet.microsoft.com/download/dotnet-framework/net48) or later. Windows includes it on [supported versions](https://learn.microsoft.com/en-us/dotnet/framework/get-started/system-requirements#client-operating-systems).
+
+### Requirements to build the application
+
+- Windows with Visual Studio and the **.NET desktop development** workload.
+- The **.NET Framework 4.8 targeting pack**, available in the Visual Studio Installer or the [.NET Framework 4.8 Developer Pack](https://dotnet.microsoft.com/download/dotnet-framework/net48).
+
 ## Build from source
 
 On Windows, install Visual Studio with the .NET desktop development workload and the .NET Framework 4.8 targeting pack. Open `RemindDesk.sln` and build in Release configuration. The executable appears in `RemindDesk/bin/Release`.
